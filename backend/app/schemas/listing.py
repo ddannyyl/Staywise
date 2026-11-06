@@ -24,7 +24,7 @@ class AmenityObservation(BaseModel):
 
     model_config = ConfigDict(extra="forbid")
 
-    state: AmenityState = AmenityState.UNKNOWN
+    state: AmenityState = "unknown"
     conditions: str | None = None
     evidence_excerpt: str | None = None
     evidence_validated: bool = False
