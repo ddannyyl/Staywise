@@ -16,7 +16,7 @@ class TripCreate(BaseModel):
     required_amenities: list[str] = Field(default_factory=list)
     minimum_separate_beds: int | None = Field(default=None, gt=0)
     minimum_private_bedrooms: int | None = Field(default=None, gt=0)
-    pets: int = Field(gt=0)
+    requires_pet_friendly: bool
 
     @field_validator("currency")
     @classmethod

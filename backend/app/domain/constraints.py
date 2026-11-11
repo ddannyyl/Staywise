@@ -136,6 +136,34 @@ def compare_listing(
                 evidence=observation.evidence_excerpt,
             ))
 
+    if trip.requires_pet_friendly:
+        pet_policy = listing.pets_allowed
+        if pet_policy.state == "absent":
+            checks.append(ComparisonCheck(
+                code="pet_friendly", status="fail",
+                message="The listing explicitly does not allow pets.",
+                evidence=pet_policy.evidence_excerpt,
+            ))
+        elif pet_policy.state == "present":
+            checks.append(ComparisonCheck(
+                code="pet_friendly", status="pass",
+                message="The listing says pets are allowed.",
+                evidence=pet_policy.evidence_excerpt,
+            ))
+        else:
+            condition = f" Condition: {pet_policy.conditions}." if pet_policy.conditions else ""
+            message = (
+                "The listing's pet policy is conditional and needs confirmation."
+                if pet_policy.state == "conditional"
+                else "The listing's pet policy is not known."
+            )
+            checks.append(ComparisonCheck(
+                code="pet_friendly", status="unknown",
+                message=message + condition,
+                evidence=pet_policy.evidence_excerpt,
+            ))
+            questions.append("Confirm that the listing allows your pet for this stay.")
+
     for field, requirement, label in (
         ("separate_beds", trip.minimum_separate_beds, "separate beds"),
         ("bedrooms", trip.minimum_private_bedrooms, "private bedrooms"),

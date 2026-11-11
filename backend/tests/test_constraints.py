@@ -15,7 +15,7 @@ def make_trip(**overrides) -> TripCreate:
         "guests": 2,
         "budget_total": Decimal("500.00"),
         "currency": "CAD",
-        "pets": 1,
+        "requires_pet_friendly": False,
     }
     values.update(overrides)
     return TripCreate(**values)
@@ -181,3 +181,43 @@ def test_missing_trip_currency_prevents_quote_comparison():
     assert result.status == "needs_verification"
     assert result.comparable_total is None
     assert "trip currency is not set" in check(result, "quote_comparability").message
+
+
+@pytest.mark.parametrize(
+    ("pet_state", "expected_check", "expected_listing_status"),
+    [
+        ("present", "pass", "eligible"),
+        ("absent", "fail", "ineligible"),
+        ("conditional", "unknown", "needs_verification"),
+        ("unknown", "unknown", "needs_verification"),
+    ],
+)
+def test_required_pet_friendly_policy(pet_state, expected_check, expected_listing_status):
+    trip = make_trip(requires_pet_friendly=True)
+    listing = ListingSnapshot(
+        max_guests=2,
+        quote=matching_quote(),
+        pets_allowed=AmenityObservation(
+            state=pet_state,
+            conditions="subject to host approval" if pet_state == "conditional" else None,
+            evidence_excerpt="Pets allowed" if pet_state == "present" else None,
+        ),
+    )
+
+    result = compare_listing(1, trip, listing)
+
+    assert check(result, "pet_friendly").status == expected_check
+    assert result.status == expected_listing_status
+    if expected_check == "unknown":
+        assert "pet" in result.verification_questions[0].lower()
+
+
+def test_pet_policy_is_not_a_constraint_when_trip_does_not_require_pet_friendly_stay():
+    result = compare_listing(
+        1,
+        make_trip(requires_pet_friendly=False),
+        ListingSnapshot(max_guests=2, quote=matching_quote()),
+    )
+
+    assert result.status == "eligible"
+    assert not any(item.code == "pet_friendly" for item in result.checks)

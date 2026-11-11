@@ -74,6 +74,7 @@ class ListingSnapshot(BaseModel):
     quote: Quote | None = None
     bedrooms: NonNegativeInt | None = None
     separate_beds: NonNegativeInt | None = None
+    pets_allowed: AmenityObservation = Field(default_factory=AmenityObservation)
     sleeping_spaces: list[str] = Field(default_factory=list)
     amenities: dict[str, AmenityObservation] = Field(default_factory=dict)
     # Excerpts are keyed by fact name, such as "max_guests" or "bedrooms".
