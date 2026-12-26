@@ -4,6 +4,7 @@ import { ErrorNotice } from './feedback'
 import { fieldIssue, formProblem } from './formProblem'
 import type { FormError } from './feedback'
 import type { Entry, Issue, Requirements } from './api'
+import QuoteContext from './QuoteContext'
 
 type RequirementField = Exclude<keyof Requirements, 'optional_preferences_text' | 'target_destination' | 'target_driving_minutes'>
 type Draft = Record<RequirementField, string>
@@ -250,7 +251,8 @@ function validateUrls(rows: UrlRow[]) {
   return issues
 }
 
-export function ShortlistForm({ entries, hasTrip, busy, disabled, onSave }: {
+export function ShortlistForm({ entries, requirements, hasTrip, busy, disabled, onSave }: {
+  requirements?: Requirements
   entries: Entry[]
   hasTrip: boolean
   busy: boolean
@@ -297,6 +299,9 @@ export function ShortlistForm({ entries, hasTrip, busy, disabled, onSave }: {
       <div className="panel-heading">
         <h2 id="shortlist-title">Airbnb shortlist</h2>
         <p id="url-rules">Add 2–10 Airbnb room URLs from airbnb.com or airbnb.ca.</p>
+        {hasTrip && !entries.length && (
+          <p>Paste a different link in each of the two fields below, then select <strong>Save shortlist</strong>. If an import fails, choose <strong>Paste text</strong> on that listing.</p>
+        )}
       </div>
       <form onSubmit={save} noValidate>
         <ErrorNotice error={error && { message: error.message, issues: error.issues?.filter((issue) => !issue.field.startsWith('url-')) }} />
@@ -321,6 +326,7 @@ export function ShortlistForm({ entries, hasTrip, busy, disabled, onSave }: {
                       placeholder="https://www.airbnb.com/rooms/123456"
                       required
                     />
+                    {requirements && row.url && <QuoteContext url={row.url} requirements={requirements} />}
                   </Field>
                   <button
                     type="button"

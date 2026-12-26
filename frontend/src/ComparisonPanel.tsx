@@ -145,6 +145,13 @@ function TravelSettings({ trip, disabled, busy, onSave }: {
               <label htmlFor={`travel-destination-${trip.trip_id}`}>Destination</label>
               <input
                 id={`travel-destination-${trip.trip_id}`}
+                disabled={searching}
+                onKeyDown={(event) => {
+                  if (event.key === 'Enter' && !event.nativeEvent.isComposing) {
+                    event.preventDefault()
+                    void searchDestination()
+                  }
+                }}
                 value={destinationText}
                 maxLength={500}
                 autoComplete="off"
@@ -184,7 +191,7 @@ function TravelSettings({ trip, disabled, busy, onSave }: {
           <button type="button" className="button-secondary" onClick={searchDestination} disabled={disabled || busy || searching || !destinationText.trim()}>
             {searching ? 'Searching…' : 'Find destination'}
           </button>
-          <button type="submit" className="button-primary" disabled={disabled || busy || saving}>
+          <button type="submit" className="button-primary" disabled={disabled || busy || saving || searching}>
             {saving ? 'Saving…' : 'Save driving settings'}
           </button>
           {notice && <span className="success-text" role="status">{notice}</span>}
@@ -257,6 +264,12 @@ function ReviewedDetails({ tripId, revision, listing }: { tripId: string; revisi
   if (!snapshot) return null
   return (
     <dl className="comparison-facts">
+      {[snapshot.max_humans, snapshot.bedrooms, snapshot.beds].every(fact => !fact || fact.state === 'unknown') && (
+        <div>
+          <dt>Sleeping details missing</dt>
+          <dd><a href={'#listing-' + listingId}>Open the listing</a> and choose View reviewed facts. Extract saved text or enter details, then confirm and save them.</dd>
+        </div>
+      )}
       <div><dt>Maximum humans</dt><dd>{observationText(snapshot.max_humans)}</dd></div>
       <div><dt>Bedrooms</dt><dd>{observationText(snapshot.bedrooms)}</dd></div>
       <div><dt>Beds</dt><dd>{observationText(snapshot.beds)}</dd></div>
@@ -549,7 +562,15 @@ export default function ComparisonPanel({ trip, reloads, needsReload, busy, onUp
       />
       <div className="panel-heading">
         <h2 id="comparison-title">Listing comparison</h2>
-        <p>Compare confirmed eligibility, trip price, selected amenities, and estimated driving. Comparison itself never calls a provider.</p>
+        <p>You can compare saved facts without driving estimates. The overall score needs driving data.</p>
+        {trip.entries.map((entry, index) => entry.review_state !== 'complete' && (
+          <p key={entry.listing_id}>
+            <a href={`#listing-${entry.listing_id}`}>Listing {index + 1}</a>
+            {entry.input_source
+              ? ' needs review. Open Review facts, confirm or correct the details, then select Save review.'
+              : ' needs details. Import the listing or paste its text, then review the facts.'}
+          </p>
+        ))}
         <div className="form-actions">
           <button type="button" className="button-secondary" disabled={busy || needsReload || routing
             || !trip.requirements.target_destination?.confirmed_by_user

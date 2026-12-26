@@ -52,7 +52,6 @@ export default function ListingCard({
   const [loadedText, setLoadedText] = useState<TextLoad | null>(null)
   const [importError, setImportError] = useState<FormError | null>(null)
   const [pasteError, setPasteError] = useState<FormError | null>(null)
-  const [notice, setNotice] = useState('')
   const savedPasteId = entry.input_source === 'pasted_text' ? entry.input_id : null
   const currentText = savedPasteId && loadedText?.inputId === savedPasteId ? loadedText : null
   const loadingText = pasteOpen && Boolean(savedPasteId && !currentText)
@@ -82,7 +81,6 @@ export default function ListingCard({
 
   async function runImport() {
     setImportError(null)
-    setNotice('')
     try {
       await onImport()
     } catch (problem) {
@@ -94,7 +92,6 @@ export default function ListingCard({
     event.preventDefault()
     if (disabled) return
     setPasteError(null)
-    setNotice('')
     const message = !text.trim()
       ? 'Paste some listing text before saving.'
       : [...text].length > pasteLimit
@@ -109,7 +106,8 @@ export default function ListingCard({
       if (input?.source === 'pasted_text') {
         setLoadedText({ inputId: input.input_id, text: input.text })
         setDraft(null)
-        setNotice('Listing text saved.')
+        setImportError(null)
+        setPasteOpen(false)
       }
     } catch (problem) {
       setPasteError(formProblem(problem))
@@ -129,9 +127,15 @@ export default function ListingCard({
         </span>
       </div>
       <p className="listing-url">{entry.original_url}</p>
-      <p className="import-status" role="status">{importing ? 'Importing listing…' : importLabels[entry.import_state]}</p>
-      {entry.input_source === 'apify_import' && <p className="hint">Imported facts are unconfirmed.</p>}
-      {entry.failure && <p className="notice notice-warning">{entry.failure.message}</p>}
+      <p className="import-status" role="status">
+        {importing || checkActiveImport ? 'Importing listing…'
+          : !entry.input_source ? importLabels[entry.import_state]
+          : entry.review_state === 'complete' ? 'Review saved.'
+          : 'Next, choose Review facts. Confirm or enter the details, then select Save review.'}
+      </p>
+      {entry.failure && !(savedPasteId && entry.review_state === 'complete') && <p className="notice notice-warning">{savedPasteId
+        ? 'Automatic import failed. You can continue with your saved text.'
+        : entry.failure.message}</p>}
       {cleanupFailed && <p className="notice notice-warning">Previous import cleanup needs attention. You can still paste listing text.</p>}
       {checkActiveImport && !importing && <p className="hint">Reload the trip to check the status of this import.</p>}
       <ErrorNotice error={importError} />
@@ -147,14 +151,15 @@ export default function ListingCard({
         </button>
         <button
           type="button"
-          className={entry.failure || cleanupFailed ? 'button-primary' : 'button-secondary'}
+          className={!savedPasteId && (entry.failure || cleanupFailed) ? 'button-primary' : 'button-secondary'}
           aria-expanded={pasteOpen}
           aria-controls={`${fieldId}-panel`}
           onClick={() => setPasteOpen(!pasteOpen)}
         >
-          {pasteOpen ? 'Hide text' : 'Paste text'}
+          {pasteOpen ? 'Hide text' : savedPasteId ? 'Edit saved text' : 'Paste text'}
         </button>
       </div>
+      {children}
       <div id={`${fieldId}-panel`} hidden={!pasteOpen}>
         {pasteOpen && (
           <form className="paste-editor" onSubmit={saveText} noValidate>
@@ -171,7 +176,6 @@ export default function ListingCard({
                 onChange={(event) => {
                   const nextText = event.currentTarget.value
                   setDraft(nextText === currentText?.text ? null : nextText)
-                  setNotice('')
                   setPasteError(null)
                 }}
               />
@@ -191,12 +195,10 @@ export default function ListingCard({
                 setDraft(null)
                 setPasteError(null)
               }}>Discard draft</button>}
-              {notice && <span className="success-text" role="status">{notice}</span>}
             </div>
           </form>
         )}
       </div>
-      {children}
     </article>
   )
 }

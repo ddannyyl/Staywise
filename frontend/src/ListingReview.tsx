@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react'
 import type { FormEvent } from 'react'
 import { api } from './api'
-import type { Entry, ListingDetail } from './api'
+import type { Entry, ListingDetail, Requirements } from './api'
+import QuoteContext from './QuoteContext'
 import { ErrorNotice } from './feedback'
 import type { FormError } from './feedback'
 import { formProblem } from './formProblem'
@@ -26,6 +27,7 @@ interface Changes {
 }
 
 interface ListingReviewProps {
+  requirements?: Requirements
   tripId: string
   revision: number
   reloads: number
@@ -51,7 +53,7 @@ function observed(fact: Observation | undefined): fact is Observation {
 }
 
 export default function ListingReview({
-  tripId, revision, reloads, entry, position, disabled, busy, extracting, onExtract, onSave,
+  tripId, revision, reloads, entry, position, disabled, busy, extracting, onExtract, onSave, requirements,
 }: ListingReviewProps) {
   const [open, setOpen] = useState(false)
   const [readCount, setReadCount] = useState(0)
@@ -86,6 +88,13 @@ export default function ListingReview({
     || (currentSource?.extraction?.revision ?? revision) > revision
   const fieldId = 'review-' + listingId
   const fields = reviewFields(candidate, snapshot, Object.keys(edits))
+  const hasSavedFacts = review?.review_state === 'complete' && fields.some(({ path }) => {
+    const fact = observationAt(snapshot, path)
+    return fact && fact.state !== 'unknown'
+  })
+  const [unknownBasis, setUnknownBasis] = useState('')
+  const unknownKey = [reviewKey, draftId].join('/')
+  const allowEmpty = review?.review_state !== 'complete' && unknownBasis === unknownKey
 
   useEffect(() => {
     if (!open || inputRevision === null) return
@@ -157,6 +166,7 @@ export default function ListingReview({
 
   async function save(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
+    if (!hasChanges && !allowEmpty) return
     if (!review || !loaded || disabled || needsRebase || needsTripReload) return
     setError(null)
     setNotice('')
@@ -172,7 +182,8 @@ export default function ListingReview({
       })
       setLoadedReview({ key: reviewKey, review: result })
       setChanges(null)
-      setNotice('Listing review saved.')
+      setNotice(hasChanges ? 'Review changes saved.' : 'Review saved with all facts unknown.')
+      setUnknownBasis('')
     } catch (problem) {
       setError(formProblem(problem))
     }
@@ -237,7 +248,7 @@ export default function ListingReview({
       {inputId ? (
         <button
           type="button"
-          className="button-secondary"
+          className={open || entry.review_state === 'complete' ? 'button-secondary' : 'button-primary'}
           aria-expanded={open}
           aria-controls={fieldId}
           onClick={() => setOpen(!open)}
@@ -259,6 +270,14 @@ export default function ListingReview({
               disabled={busy || !loaded}
               onClick={() => setReadCount((value) => value + 1)}
             >Refresh review</button>
+            {requirements && detail?.input?.source === 'pasted_text' && (
+              <QuoteContext url={entry.original_url} requirements={requirements} text={detail.input.text} />
+            )}
+            {review?.review_state === 'complete' && !hasSavedFacts && (
+              <p className="notice notice-warning" role="status">
+                Your review contains no confirmed facts. Comparison will show unknown values until you confirm suggestions or enter details manually.
+              </p>
+            )}
             {detail?.input && (
               <details className="review-source">
                 <summary>{source === 'apify_import' ? 'Saved import excerpts' : 'Saved listing text'} · input {inputRevision}</summary>
@@ -271,7 +290,7 @@ export default function ListingReview({
                 <div className="form-actions">
                   <button
                     type="button"
-                    className="button-secondary"
+                    className={candidate || hasSavedFacts ? 'button-secondary' : 'button-primary'}
                     aria-describedby={fieldId + '-disclosure'}
                     disabled={disabled || !loaded || needsTripReload || extractionState === 'running'}
                     onClick={extract}
@@ -291,9 +310,10 @@ export default function ListingReview({
               <form onSubmit={save} noValidate>
                 <p className="hint">
                   {review.review_state === 'stale' ? 'The prior review belongs to older input. Review the current input to use it in comparison.'
-                    : review.review_state === 'complete' ? 'This input has a saved review.'
-                      : 'Confirm only facts you can verify. Unresolved facts stay unknown.'}
+                    : hasSavedFacts ? 'Your saved facts are used for comparison.'
+                      : 'Open a section below and choose Edit to enter facts manually. Leave missing details unknown.'}
                 </p>
+                {candidate && <p className="hint">Check each proposed fact against the source and tick Confirm for the ones you trust. Select Save review to use them in comparison.</p>}
                 {needsRebase && (
                   <div className="notice notice-warning">
                     <p>{changedSource
@@ -328,11 +348,18 @@ export default function ListingReview({
                     )
                   })}
                 </fieldset>
+                {!hasChanges && review.review_state !== 'complete' && (
+                  <label className="check-option">
+                    <input type="checkbox" checked={allowEmpty} disabled={busy}
+                      onChange={(event) => setUnknownBasis(event.currentTarget.checked ? unknownKey : '')} />
+                    I reviewed the source and want to leave all facts unknown.
+                  </label>
+                )}
                 <div className="form-actions">
                   <button
                     type="submit"
                     className="button-primary"
-                    disabled={disabled || !loaded || needsTripReload || Boolean(needsRebase) || (review.review_state === 'complete' && !hasChanges)}
+                    disabled={disabled || !loaded || needsTripReload || Boolean(needsRebase) || (!hasChanges && !allowEmpty)}
                   >Save review</button>
                   {hasChanges && <span className="hint">{confirmed.length} to confirm · {Object.keys(edits).length} to edit</span>}
                 </div>

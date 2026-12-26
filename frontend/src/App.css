@@ -1,5 +1,5 @@
 .shell {
-  width: min(1120px, calc(100% - 64px));
+  width: min(90rem, 94%);
   margin-inline: auto;
 }
 
@@ -12,6 +12,7 @@
   position: relative;
   min-height: 64px;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
@@ -104,7 +105,7 @@
 .setup-grid,
 .listing-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 30rem), 1fr));
   gap: 1rem;
   align-items: start;
 }
@@ -135,7 +136,7 @@
 
 .field-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, max(11rem, 45%)), 1fr));
   gap: 0.9rem;
 }
 
@@ -338,16 +339,16 @@
 .paste-editor > p,
 .paste-editor > .notice { margin-top: 0.45rem; }
 
-@media (max-width: 760px) {
-  .shell { width: calc(100% - 32px); }
+@media (max-width: 48rem) {
   .workspace { padding-block: 1.85rem 2.5rem; }
-  .setup-grid, .listing-grid { grid-template-columns: 1fr; }
   .workspace-heading { align-items: start; flex-direction: column; }
 }
 
-@media (max-width: 380px) {
+@media (max-width: 26rem) {
   .panel, .listing-card { padding: 1rem; }
-  .field-grid { grid-template-columns: 1fr; }
+  .field-grid, .url-list .url-row { grid-template-columns: minmax(0, 1fr); }
+  .url-row button { justify-self: end; }
+  .header-content { gap: 0.25rem; padding-block: 0.5rem; }
 }
 
 .listing-review {

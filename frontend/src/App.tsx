@@ -16,10 +16,26 @@ import './App.css'
 const initialTripId = new URL(window.location.href).searchParams.get('trip') ?? ''
 const uuidPattern = /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i
 
+const recentKey = 'staywise.lastTripId'
+
+function lastTripId() {
+  try {
+    const id = localStorage.getItem(recentKey) ?? ''
+    return uuidPattern.test(id) ? id : ''
+  } catch {
+    return ''
+  }
+}
+
 function rememberTrip(trip: Trip) {
   const url = new URL(window.location.href)
   url.searchParams.set('trip', trip.trip_id)
   window.history.replaceState(null, '', url)
+  try {
+    localStorage.setItem(recentKey, trip.trip_id)
+  } catch {
+    // The workspace link still works when browser storage is unavailable.
+  }
 }
 
 function App() {
@@ -28,7 +44,7 @@ function App() {
   const running = useRef(false)
   const [reloads, setReloads] = useState(0)
   const [reloadMessage, setReloadMessage] = useState('')
-  const [openId, setOpenId] = useState(initialTripId)
+  const [openId, setOpenId] = useState(() => initialTripId || lastTripId())
   const [loadError, setLoadError] = useState<FormError | null>(null)
   const [savedNotice, setSavedNotice] = useState('')
   const loadPanel = useRef<HTMLDetailsElement>(null)
@@ -40,7 +56,11 @@ function App() {
       try {
         if (!uuidPattern.test(initialTripId)) throw new Error('Enter the saved trip ID.')
         const result = await api.getTrip(initialTripId)
-        if (active) setTrip(result)
+        if (active) {
+          setTrip(result)
+          rememberTrip(result)
+          setSavedNotice('Saved trip opened.')
+        }
       } catch (problem) {
         if (active) {
           setLoadError(formProblem(problem))
@@ -83,11 +103,12 @@ function App() {
 
   async function openTrip(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
-    const id = openId.trim()
+    const input = openId.trim()
+    const id = URL.canParse(input) ? new URL(input).searchParams.get('trip') ?? '' : input
     setLoadError(null)
     if (pending) return
     if (!uuidPattern.test(id)) {
-      setLoadError({ message: 'Enter the saved trip ID from its workspace URL.' })
+      setLoadError({ message: 'Enter a trip ID or paste the full Staywise workspace link.' })
       return
     }
     try {
@@ -224,7 +245,7 @@ function App() {
                   disabled={Boolean(pending)}
                   required
                 />
-                <p className="hint" id="trip-id-hint">Find the trip ID in its workspace URL.</p>
+                <p className="hint" id="trip-id-hint">Use the prefilled ID or paste a Staywise workspace link.</p>
               </div>
               <button type="submit" className="button-primary" disabled={Boolean(pending)}>
                 {pending === 'open' ? 'Opening…' : 'Open trip'}
@@ -262,11 +283,12 @@ function App() {
                 setTrip(await api.updateTrip(trip.trip_id, trip.revision, changes))
               } else {
                 showTrip(await api.createTrip(requirements))
-                setSavedNotice('Trip created. You can now save a shortlist.')
+                setSavedNotice('Trip saved. Bookmark this page to reopen it.')
               }
             })}
           />
           <ShortlistForm
+            requirements={trip?.requirements}
             key={`shortlist-${trip?.trip_id ?? 'empty'}`}
             entries={trip?.entries ?? []}
             hasTrip={Boolean(trip)}
@@ -299,6 +321,7 @@ function App() {
                   onSaveText={(text) => changeListing(entry, 'text', text)}
                 >
                   <ListingReview
+                    requirements={trip.requirements}
                     tripId={trip.trip_id}
                     revision={trip.revision}
                     reloads={reloads}
