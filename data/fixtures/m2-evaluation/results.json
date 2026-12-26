@@ -1,0 +1,550 @@
+{
+  "evaluation_version": "m2-deterministic-1",
+  "suite_version": "m2-deterministic-2",
+  "dataset_kind": "synthetic reviewed facts; deterministic engine only",
+  "extraction_quality_measured": false,
+  "manifest_sha256": "b00abc49ab4785af4a2f601d519ea6d4ee8fa6490b3d7e8003f8ceab47f6a837",
+  "cases": {
+    "count": 10,
+    "passed": 10,
+    "records": [
+      {
+        "id": "m2-01-at-target-no-amenities",
+        "source_text_sha256": "a4dd972659ae34e0b7c1cb1a0f8eabfff06251263b0bf6ce721d849ea7af9827",
+        "expected": {
+          "eligibility": "eligible",
+          "components": {
+            "price": {
+              "status": "known",
+              "value": "60.54",
+              "weight": "0.5"
+            },
+            "driving": {
+              "status": "known",
+              "value": "100.00",
+              "weight": "0.5"
+            }
+          },
+          "overall": "80.27",
+          "reason_codes_include": [
+            "QUOTE_COMPARABLE"
+          ]
+        },
+        "actual": {
+          "eligibility": "eligible",
+          "components": {
+            "price": {
+              "status": "known",
+              "weight": "0.5",
+              "value": "60.54"
+            },
+            "driving": {
+              "status": "known",
+              "weight": "0.5",
+              "value": "100.00"
+            }
+          },
+          "overall": "80.27",
+          "reason_codes": [
+            "BEDROOMS_SATISFIED",
+            "BEDS_SATISFIED",
+            "MAX_HUMANS_SATISFIED",
+            "QUOTE_COMPARABLE"
+          ]
+        },
+        "repeatable": true,
+        "mismatches": []
+      },
+      {
+        "id": "m2-02-price-and-drive-one-minute-over",
+        "source_text_sha256": "83e0d3bb7a002d98595d08894220867adbf97b50a03dc4fb76ece4cd06382643",
+        "expected": {
+          "eligibility": "eligible",
+          "components": {
+            "price": {
+              "status": "known",
+              "value": "49.00",
+              "weight": "0.5"
+            },
+            "driving": {
+              "status": "known",
+              "value": "98.35",
+              "weight": "0.5"
+            }
+          },
+          "overall": "73.68",
+          "reason_codes_include": [
+            "QUOTE_COMPARABLE"
+          ]
+        },
+        "actual": {
+          "eligibility": "eligible",
+          "components": {
+            "price": {
+              "status": "known",
+              "weight": "0.5",
+              "value": "49.00"
+            },
+            "driving": {
+              "status": "known",
+              "weight": "0.5",
+              "value": "98.35"
+            }
+          },
+          "overall": "73.68",
+          "reason_codes": [
+            "BEDROOMS_SATISFIED",
+            "BEDS_SATISFIED",
+            "MAX_HUMANS_SATISFIED",
+            "QUOTE_COMPARABLE"
+          ]
+        },
+        "repeatable": true,
+        "mismatches": []
+      },
+      {
+        "id": "m2-03-drive-seventy-one-of-sixty",
+        "source_text_sha256": "246689058be5b2b362cc505db3ce3dc454de187d0a8c088e9df795ac7d3f2ae3",
+        "expected": {
+          "eligibility": "eligible",
+          "components": {
+            "price": {
+              "status": "known",
+              "value": "50.00",
+              "weight": "0.5"
+            },
+            "driving": {
+              "status": "known",
+              "value": "83.17",
+              "weight": "0.5"
+            }
+          },
+          "overall": "66.58",
+          "reason_codes_include": [
+            "QUOTE_COMPARABLE"
+          ]
+        },
+        "actual": {
+          "eligibility": "eligible",
+          "components": {
+            "price": {
+              "status": "known",
+              "weight": "0.5",
+              "value": "50.00"
+            },
+            "driving": {
+              "status": "known",
+              "weight": "0.5",
+              "value": "83.17"
+            }
+          },
+          "overall": "66.58",
+          "reason_codes": [
+            "BEDROOMS_SATISFIED",
+            "BEDS_SATISFIED",
+            "MAX_HUMANS_SATISFIED",
+            "QUOTE_COMPARABLE"
+          ]
+        },
+        "repeatable": true,
+        "mismatches": []
+      },
+      {
+        "id": "m2-04-drive-one-thirty-five-of-one-twenty",
+        "source_text_sha256": "e77cbb7ff835fc285712e0f2b561156701374df2b01563eb41c07a21e95acc8a",
+        "expected": {
+          "eligibility": "eligible",
+          "components": {
+            "price": {
+              "status": "known",
+              "value": "50.00",
+              "weight": "0.5"
+            },
+            "driving": {
+              "status": "known",
+              "value": "88.22",
+              "weight": "0.5"
+            }
+          },
+          "overall": "69.11",
+          "reason_codes_include": [
+            "QUOTE_COMPARABLE"
+          ]
+        },
+        "actual": {
+          "eligibility": "eligible",
+          "components": {
+            "price": {
+              "status": "known",
+              "weight": "0.5",
+              "value": "50.00"
+            },
+            "driving": {
+              "status": "known",
+              "weight": "0.5",
+              "value": "88.22"
+            }
+          },
+          "overall": "69.11",
+          "reason_codes": [
+            "BEDROOMS_SATISFIED",
+            "BEDS_SATISFIED",
+            "MAX_HUMANS_SATISFIED",
+            "QUOTE_COMPARABLE"
+          ]
+        },
+        "repeatable": true,
+        "mismatches": []
+      },
+      {
+        "id": "m2-05-selected-wifi-equal-third",
+        "source_text_sha256": "7dc3632641fce170154310bfd25ec89933522108feb41911a41c761e5f007c97",
+        "expected": {
+          "eligibility": "eligible",
+          "components": {
+            "amenities": {
+              "status": "known",
+              "value": "100.00",
+              "weight": "0.3333333333333333333333333333"
+            },
+            "price": {
+              "status": "known",
+              "value": "60.54",
+              "weight": "0.3333333333333333333333333333"
+            },
+            "driving": {
+              "status": "known",
+              "value": "100.00",
+              "weight": "0.3333333333333333333333333333"
+            }
+          },
+          "overall": "86.85",
+          "reason_codes_include": [
+            "AMENITY_PRESENT",
+            "QUOTE_COMPARABLE"
+          ]
+        },
+        "actual": {
+          "eligibility": "eligible",
+          "components": {
+            "amenities": {
+              "status": "known",
+              "weight": "0.3333333333333333333333333333",
+              "value": "100.00"
+            },
+            "price": {
+              "status": "known",
+              "weight": "0.3333333333333333333333333333",
+              "value": "60.54"
+            },
+            "driving": {
+              "status": "known",
+              "weight": "0.3333333333333333333333333333",
+              "value": "100.00"
+            }
+          },
+          "overall": "86.85",
+          "reason_codes": [
+            "AMENITY_PRESENT",
+            "BEDROOMS_SATISFIED",
+            "BEDS_SATISFIED",
+            "MAX_HUMANS_SATISFIED",
+            "QUOTE_COMPARABLE"
+          ]
+        },
+        "repeatable": true,
+        "mismatches": []
+      },
+      {
+        "id": "m2-06-approximate-origin-keeps-score-unknown",
+        "source_text_sha256": "e4c79bb94dbab4b0f29d331199dcfd3a3b74cd2b5cc6c77ba5ad9ec56db48fb5",
+        "expected": {
+          "eligibility": "eligible",
+          "components": {
+            "price": {
+              "status": "known",
+              "value": "60.54",
+              "weight": "0.5"
+            },
+            "driving": {
+              "status": "unknown",
+              "weight": "0.5"
+            }
+          },
+          "overall": null,
+          "reason_codes_include": [
+            "ROUTE_UNAVAILABLE"
+          ]
+        },
+        "actual": {
+          "eligibility": "eligible",
+          "components": {
+            "price": {
+              "status": "known",
+              "weight": "0.5",
+              "value": "60.54"
+            },
+            "driving": {
+              "status": "unknown",
+              "weight": "0.5",
+              "value": null
+            }
+          },
+          "overall": null,
+          "reason_codes": [
+            "BEDROOMS_SATISFIED",
+            "BEDS_SATISFIED",
+            "MAX_HUMANS_SATISFIED",
+            "QUOTE_COMPARABLE",
+            "ROUTE_UNAVAILABLE"
+          ]
+        },
+        "repeatable": true,
+        "mismatches": []
+      },
+      {
+        "id": "m2-07-route-coordinate-basis-mismatch",
+        "source_text_sha256": "79113b950faa2f0ae90e94103a3408e50b02e08854e933918ceda49c5df02bb5",
+        "expected": {
+          "eligibility": "eligible",
+          "components": {
+            "price": {
+              "status": "known",
+              "value": "50.00",
+              "weight": "0.5"
+            },
+            "driving": {
+              "status": "unknown",
+              "weight": "0.5"
+            }
+          },
+          "overall": null,
+          "reason_codes_include": [
+            "ROUTE_UNAVAILABLE"
+          ]
+        },
+        "actual": {
+          "eligibility": "eligible",
+          "components": {
+            "price": {
+              "status": "known",
+              "weight": "0.5",
+              "value": "50.00"
+            },
+            "driving": {
+              "status": "unknown",
+              "weight": "0.5",
+              "value": null
+            }
+          },
+          "overall": null,
+          "reason_codes": [
+            "BEDROOMS_SATISFIED",
+            "BEDS_SATISFIED",
+            "MAX_HUMANS_SATISFIED",
+            "QUOTE_COMPARABLE",
+            "ROUTE_UNAVAILABLE"
+          ]
+        },
+        "repeatable": true,
+        "mismatches": []
+      },
+      {
+        "id": "m2-08-same-overage-short-target",
+        "source_text_sha256": "1dd081c87b08e95fad9fd2357b4902f9d45e65996d1a50697b3151b2c43467c5",
+        "expected": {
+          "eligibility": "eligible",
+          "components": {
+            "price": {
+              "status": "known",
+              "value": "50.00",
+              "weight": "0.5"
+            },
+            "driving": {
+              "status": "known",
+              "value": "44.04",
+              "weight": "0.5"
+            }
+          },
+          "overall": "47.02",
+          "reason_codes_include": [
+            "QUOTE_COMPARABLE"
+          ]
+        },
+        "actual": {
+          "eligibility": "eligible",
+          "components": {
+            "price": {
+              "status": "known",
+              "weight": "0.5",
+              "value": "50.00"
+            },
+            "driving": {
+              "status": "known",
+              "weight": "0.5",
+              "value": "44.04"
+            }
+          },
+          "overall": "47.02",
+          "reason_codes": [
+            "BEDROOMS_SATISFIED",
+            "BEDS_SATISFIED",
+            "MAX_HUMANS_SATISFIED",
+            "QUOTE_COMPARABLE"
+          ]
+        },
+        "repeatable": true,
+        "mismatches": []
+      },
+      {
+        "id": "m2-09-hard-pet-failure-with-unknown-quote",
+        "source_text_sha256": "a2c50058750a04c1191d9b0cb4a84db427244b9841bebd56ccafe1214f90d161",
+        "expected": {
+          "eligibility": "ineligible",
+          "components": {
+            "price": {
+              "status": "unknown",
+              "weight": "0.5"
+            },
+            "driving": {
+              "status": "unknown",
+              "weight": "0.5"
+            }
+          },
+          "overall": null,
+          "reason_codes_include": [
+            "PETS_PROHIBITED",
+            "QUOTE_TOTAL_UNKNOWN"
+          ]
+        },
+        "actual": {
+          "eligibility": "ineligible",
+          "components": {
+            "price": {
+              "status": "unknown",
+              "weight": "0.5",
+              "value": null
+            },
+            "driving": {
+              "status": "unknown",
+              "weight": "0.5",
+              "value": null
+            }
+          },
+          "overall": null,
+          "reason_codes": [
+            "BEDROOMS_SATISFIED",
+            "BEDS_SATISFIED",
+            "MAX_HUMANS_SATISFIED",
+            "PETS_PROHIBITED",
+            "QUOTE_FEE_COMPLETENESS_UNRESOLVED",
+            "QUOTE_PET_FEE_APPLICABILITY_UNRESOLVED",
+            "QUOTE_TOTAL_UNKNOWN",
+            "ROUTE_UNAVAILABLE"
+          ]
+        },
+        "repeatable": true,
+        "mismatches": []
+      },
+      {
+        "id": "m2-10-geocoded-destination-precision-unknown",
+        "source_text_sha256": "38f0b42bc520bfe053f0f1e068203809bebeb33db26df2bf1d423dd2bad92e5b",
+        "expected": {
+          "eligibility": "eligible",
+          "components": {
+            "price": {
+              "status": "known",
+              "value": "60.54",
+              "weight": "0.5"
+            },
+            "driving": {
+              "status": "unknown",
+              "weight": "0.5"
+            }
+          },
+          "overall": null,
+          "reason_codes_include": [
+            "QUOTE_COMPARABLE",
+            "ROUTE_UNAVAILABLE"
+          ]
+        },
+        "actual": {
+          "eligibility": "eligible",
+          "components": {
+            "price": {
+              "status": "known",
+              "weight": "0.5",
+              "value": "60.54"
+            },
+            "driving": {
+              "status": "unknown",
+              "weight": "0.5",
+              "value": null
+            }
+          },
+          "overall": null,
+          "reason_codes": [
+            "BEDROOMS_SATISFIED",
+            "BEDS_SATISFIED",
+            "MAX_HUMANS_SATISFIED",
+            "QUOTE_COMPARABLE",
+            "ROUTE_UNAVAILABLE"
+          ]
+        },
+        "repeatable": true,
+        "mismatches": []
+      }
+    ]
+  },
+  "metrics": {
+    "eligibility": {
+      "correct": 10,
+      "total": 10
+    },
+    "component_status": {
+      "correct": 21,
+      "total": 21
+    },
+    "known_component_values": {
+      "correct": 16,
+      "total": 16
+    },
+    "overall_visibility": {
+      "correct": 10,
+      "total": 10
+    },
+    "known_overall_scores": {
+      "correct": 6,
+      "total": 6
+    },
+    "reason_expectations": {
+      "correct": 10,
+      "total": 10
+    },
+    "repeatability": {
+      "identical": 10,
+      "total": 10
+    },
+    "invariance": {
+      "pair_order": {
+        "passed": true,
+        "cases": 1
+      },
+      "candidate_addition": {
+        "passed": true,
+        "cases": 1
+      },
+      "ties": {
+        "passed": true,
+        "co_leaders": [
+          "101",
+          "102"
+        ],
+        "cases": 1
+      },
+      "checks_passed": 3,
+      "checks_total": 3
+    }
+  },
+  "all_checks_passed": true
+}

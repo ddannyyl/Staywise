@@ -1,0 +1,531 @@
+{
+  "suite_version": "m2-deterministic-2",
+  "description": "Synthetic reviewed facts and offline routes; not an extraction-quality dataset.",
+  "destination": {
+    "label": "Synthetic Waterloo destination",
+    "coordinates": {
+      "latitude": "43.5",
+      "longitude": "-80.6",
+      "precision": "exact"
+    },
+    "confirmed_by_user": true
+  },
+  "cases": [
+    {
+      "id": "m2-01-at-target-no-amenities",
+      "source_text": "Synthetic listing: capacity four, three beds, two bedrooms, CAD 900 total, exact Waterloo coordinates, route sixty minutes.",
+      "trip": {
+        "total_budget": "1000.00",
+        "target_driving_minutes": "60",
+        "pets": 0,
+        "valued_amenities": []
+      },
+      "facts": {
+        "total": "900.00",
+        "coordinates": {
+          "latitude": "43.4",
+          "longitude": "-80.5",
+          "precision": "exact"
+        }
+      },
+      "route": {
+        "state": "available",
+        "minutes": "60",
+        "km": "30.0",
+        "origin": {
+          "latitude": "43.4",
+          "longitude": "-80.5",
+          "precision": "exact"
+        },
+        "destination": {
+          "latitude": "43.5",
+          "longitude": "-80.6",
+          "precision": "exact"
+        }
+      },
+      "expected": {
+        "eligibility": "eligible",
+        "components": {
+          "price": {
+            "status": "known",
+            "value": "60.54",
+            "weight": "0.5"
+          },
+          "driving": {
+            "status": "known",
+            "value": "100.00",
+            "weight": "0.5"
+          }
+        },
+        "overall": "80.27",
+        "reason_codes_include": [
+          "QUOTE_COMPARABLE"
+        ]
+      }
+    },
+    {
+      "id": "m2-02-price-and-drive-one-minute-over",
+      "source_text": "Synthetic listing: matching CAD 1010 total and exact route of sixty-one minutes for a sixty-minute target.",
+      "trip": {
+        "total_budget": "1000.00",
+        "target_driving_minutes": "60",
+        "valued_amenities": []
+      },
+      "facts": {
+        "total": "1010.00",
+        "coordinates": {
+          "latitude": "43.4",
+          "longitude": "-80.5",
+          "precision": "exact"
+        }
+      },
+      "route": {
+        "state": "available",
+        "minutes": "61",
+        "km": "31.0",
+        "origin": {
+          "latitude": "43.4",
+          "longitude": "-80.5",
+          "precision": "exact"
+        },
+        "destination": {
+          "latitude": "43.5",
+          "longitude": "-80.6",
+          "precision": "exact"
+        }
+      },
+      "expected": {
+        "eligibility": "eligible",
+        "components": {
+          "price": {
+            "status": "known",
+            "value": "49.00",
+            "weight": "0.5"
+          },
+          "driving": {
+            "status": "known",
+            "value": "98.35",
+            "weight": "0.5"
+          }
+        },
+        "overall": "73.68",
+        "reason_codes_include": [
+          "QUOTE_COMPARABLE"
+        ]
+      }
+    },
+    {
+      "id": "m2-03-drive-seventy-one-of-sixty",
+      "source_text": "Synthetic listing: matching CAD 1000 total and exact route of seventy-one minutes against a sixty-minute target.",
+      "trip": {
+        "total_budget": "1000.00",
+        "target_driving_minutes": "60",
+        "valued_amenities": []
+      },
+      "facts": {
+        "total": "1000.00",
+        "coordinates": {
+          "latitude": "43.4",
+          "longitude": "-80.5",
+          "precision": "exact"
+        }
+      },
+      "route": {
+        "state": "available",
+        "minutes": "71",
+        "km": "35.0",
+        "origin": {
+          "latitude": "43.4",
+          "longitude": "-80.5",
+          "precision": "exact"
+        },
+        "destination": {
+          "latitude": "43.5",
+          "longitude": "-80.6",
+          "precision": "exact"
+        }
+      },
+      "expected": {
+        "eligibility": "eligible",
+        "components": {
+          "price": {
+            "status": "known",
+            "value": "50.00",
+            "weight": "0.5"
+          },
+          "driving": {
+            "status": "known",
+            "value": "83.17",
+            "weight": "0.5"
+          }
+        },
+        "overall": "66.58",
+        "reason_codes_include": [
+          "QUOTE_COMPARABLE"
+        ]
+      }
+    },
+    {
+      "id": "m2-04-drive-one-thirty-five-of-one-twenty",
+      "source_text": "Synthetic listing: matching CAD 1000 total and exact route of 135 minutes against a 120-minute target.",
+      "trip": {
+        "total_budget": "1000.00",
+        "target_driving_minutes": "120",
+        "valued_amenities": []
+      },
+      "facts": {
+        "total": "1000.00",
+        "coordinates": {
+          "latitude": "43.4",
+          "longitude": "-80.5",
+          "precision": "exact"
+        }
+      },
+      "route": {
+        "state": "available",
+        "minutes": "135",
+        "km": "80.0",
+        "origin": {
+          "latitude": "43.4",
+          "longitude": "-80.5",
+          "precision": "exact"
+        },
+        "destination": {
+          "latitude": "43.5",
+          "longitude": "-80.6",
+          "precision": "exact"
+        }
+      },
+      "expected": {
+        "eligibility": "eligible",
+        "components": {
+          "price": {
+            "status": "known",
+            "value": "50.00",
+            "weight": "0.5"
+          },
+          "driving": {
+            "status": "known",
+            "value": "88.22",
+            "weight": "0.5"
+          }
+        },
+        "overall": "69.11",
+        "reason_codes_include": [
+          "QUOTE_COMPARABLE"
+        ]
+      }
+    },
+    {
+      "id": "m2-05-selected-wifi-equal-third",
+      "source_text": "Synthetic listing: matching CAD 900 total; the complete amenity list advertises Wi-Fi; exact route is sixty minutes.",
+      "trip": {
+        "total_budget": "1000.00",
+        "target_driving_minutes": "60",
+        "valued_amenities": [
+          "wifi"
+        ]
+      },
+      "facts": {
+        "total": "900.00",
+        "coordinates": {
+          "latitude": "43.4",
+          "longitude": "-80.5",
+          "precision": "exact"
+        },
+        "amenities": {
+          "wifi": "present"
+        }
+      },
+      "route": {
+        "state": "available",
+        "minutes": "60",
+        "km": "30.0",
+        "origin": {
+          "latitude": "43.4",
+          "longitude": "-80.5",
+          "precision": "exact"
+        },
+        "destination": {
+          "latitude": "43.5",
+          "longitude": "-80.6",
+          "precision": "exact"
+        }
+      },
+      "expected": {
+        "eligibility": "eligible",
+        "components": {
+          "amenities": {
+            "status": "known",
+            "value": "100.00",
+            "weight": "0.3333333333333333333333333333"
+          },
+          "price": {
+            "status": "known",
+            "value": "60.54",
+            "weight": "0.3333333333333333333333333333"
+          },
+          "driving": {
+            "status": "known",
+            "value": "100.00",
+            "weight": "0.3333333333333333333333333333"
+          }
+        },
+        "overall": "86.85",
+        "reason_codes_include": [
+          "AMENITY_PRESENT",
+          "QUOTE_COMPARABLE"
+        ]
+      }
+    },
+    {
+      "id": "m2-06-approximate-origin-keeps-score-unknown",
+      "source_text": "Synthetic listing: matching CAD 900 total, approximate listing coordinates, and a route estimate based on those coordinates.",
+      "trip": {
+        "total_budget": "1000.00",
+        "target_driving_minutes": "60",
+        "valued_amenities": []
+      },
+      "facts": {
+        "total": "900.00",
+        "coordinates": {
+          "latitude": "43.4",
+          "longitude": "-80.5",
+          "precision": "approximate"
+        }
+      },
+      "route": {
+        "state": "available",
+        "minutes": "60",
+        "km": "30.0",
+        "origin": {
+          "latitude": "43.4",
+          "longitude": "-80.5",
+          "precision": "approximate"
+        },
+        "destination": {
+          "latitude": "43.5",
+          "longitude": "-80.6",
+          "precision": "exact"
+        }
+      },
+      "expected": {
+        "eligibility": "eligible",
+        "components": {
+          "price": {
+            "status": "known",
+            "value": "60.54",
+            "weight": "0.5"
+          },
+          "driving": {
+            "status": "unknown",
+            "weight": "0.5"
+          }
+        },
+        "overall": null,
+        "reason_codes_include": [
+          "ROUTE_UNAVAILABLE"
+        ]
+      }
+    },
+    {
+      "id": "m2-07-route-coordinate-basis-mismatch",
+      "source_text": "Synthetic listing: matching CAD 1000 total and exact reviewed coordinates; captured route estimate uses a different origin.",
+      "trip": {
+        "total_budget": "1000.00",
+        "target_driving_minutes": "60",
+        "valued_amenities": []
+      },
+      "facts": {
+        "total": "1000.00",
+        "coordinates": {
+          "latitude": "43.4",
+          "longitude": "-80.5",
+          "precision": "exact"
+        }
+      },
+      "route": {
+        "state": "available",
+        "minutes": "60",
+        "km": "30.0",
+        "origin": {
+          "latitude": "44.0",
+          "longitude": "-80.5",
+          "precision": "exact"
+        },
+        "destination": {
+          "latitude": "43.5",
+          "longitude": "-80.6",
+          "precision": "exact"
+        }
+      },
+      "expected": {
+        "eligibility": "eligible",
+        "components": {
+          "price": {
+            "status": "known",
+            "value": "50.00",
+            "weight": "0.5"
+          },
+          "driving": {
+            "status": "unknown",
+            "weight": "0.5"
+          }
+        },
+        "overall": null,
+        "reason_codes_include": [
+          "ROUTE_UNAVAILABLE"
+        ]
+      }
+    },
+    {
+      "id": "m2-08-same-overage-short-target",
+      "source_text": "Synthetic listing: matching CAD 1000 total and exact 35-minute route against a 20-minute target.",
+      "trip": {
+        "total_budget": "1000.00",
+        "target_driving_minutes": "20",
+        "valued_amenities": []
+      },
+      "facts": {
+        "total": "1000.00",
+        "coordinates": {
+          "latitude": "43.4",
+          "longitude": "-80.5",
+          "precision": "exact"
+        }
+      },
+      "route": {
+        "state": "available",
+        "minutes": "35",
+        "km": "20.0",
+        "origin": {
+          "latitude": "43.4",
+          "longitude": "-80.5",
+          "precision": "exact"
+        },
+        "destination": {
+          "latitude": "43.5",
+          "longitude": "-80.6",
+          "precision": "exact"
+        }
+      },
+      "expected": {
+        "eligibility": "eligible",
+        "components": {
+          "price": {
+            "status": "known",
+            "value": "50.00",
+            "weight": "0.5"
+          },
+          "driving": {
+            "status": "known",
+            "value": "44.04",
+            "weight": "0.5"
+          }
+        },
+        "overall": "47.02",
+        "reason_codes_include": [
+          "QUOTE_COMPARABLE"
+        ]
+      }
+    },
+    {
+      "id": "m2-09-hard-pet-failure-with-unknown-quote",
+      "source_text": "Synthetic listing: pets are prohibited and the total trip quote is not provided.",
+      "trip": {
+        "total_budget": "1000.00",
+        "target_driving_minutes": "60",
+        "pets": 1,
+        "valued_amenities": []
+      },
+      "facts": {
+        "total": null,
+        "coordinates": {
+          "latitude": "43.4",
+          "longitude": "-80.5",
+          "precision": "exact"
+        },
+        "pets_allowed": false
+      },
+      "route": null,
+      "expected": {
+        "eligibility": "ineligible",
+        "components": {
+          "price": {
+            "status": "unknown",
+            "weight": "0.5"
+          },
+          "driving": {
+            "status": "unknown",
+            "weight": "0.5"
+          }
+        },
+        "overall": null,
+        "reason_codes_include": [
+          "PETS_PROHIBITED",
+          "QUOTE_TOTAL_UNKNOWN"
+        ]
+      }
+    },
+    {
+      "id": "m2-10-geocoded-destination-precision-unknown",
+      "source_text": "Synthetic listing: CAD 900 total, approximate imported coordinates, and a route to a user-selected destination candidate whose coordinate precision is unknown.",
+      "trip": {
+        "total_budget": "1000.00",
+        "target_driving_minutes": "60",
+        "valued_amenities": []
+      },
+      "destination": {
+        "label": "Synthetic selected destination",
+        "coordinates": {
+          "latitude": "43.5",
+          "longitude": "-80.6",
+          "precision": "unknown"
+        },
+        "confirmed_by_user": true
+      },
+      "facts": {
+        "total": "900.00",
+        "coordinates": {
+          "latitude": "43.4",
+          "longitude": "-80.5",
+          "precision": "approximate"
+        }
+      },
+      "route": {
+        "state": "available",
+        "minutes": "60",
+        "km": "30.0",
+        "origin": {
+          "latitude": "43.4",
+          "longitude": "-80.5",
+          "precision": "approximate"
+        },
+        "destination": {
+          "latitude": "43.5",
+          "longitude": "-80.6",
+          "precision": "unknown"
+        }
+      },
+      "expected": {
+        "eligibility": "eligible",
+        "components": {
+          "price": {
+            "status": "known",
+            "value": "60.54",
+            "weight": "0.5"
+          },
+          "driving": {
+            "status": "unknown",
+            "weight": "0.5"
+          }
+        },
+        "overall": null,
+        "reason_codes_include": [
+          "QUOTE_COMPARABLE",
+          "ROUTE_UNAVAILABLE"
+        ]
+      }
+    }
+  ]
+}

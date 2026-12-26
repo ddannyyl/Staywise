@@ -1,5 +1,0 @@
-# Evaluation data
-
-Place additional labeled fixture pairs here (`*.txt` plus `*.expected.json`), or reference `../fixtures/` for the initial synthetic example. Keep test data shareable and identify whether it is synthetic or derived from user-supplied material.
-
-No benchmark has been run yet. See `../../docs/evaluation.md` for labeling guidelines and planned metrics.

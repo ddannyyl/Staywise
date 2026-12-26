@@ -1,54 +1,54 @@
+"""Validated requirements; all guests are humans (adults for Actor requests)."""
+
 from datetime import date
 from decimal import Decimal
 
-from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
+from pydantic import Field, field_validator, model_validator
+
+from app.schemas.common import (
+    Concept, Count, Currency, Money, NonNegativeCount, PositiveNumber, Schema,
+    validate_money,
+)
 
 
-class TripCreate(BaseModel):
-    model_config = ConfigDict(extra="forbid")  # pydantic setting that rejects
-    # fields the model doesn't define
+class Coordinates(Schema):
+    latitude: Decimal = Field(ge=-90, le=90, allow_inf_nan=False)
+    longitude: Decimal = Field(ge=-180, le=180, allow_inf_nan=False)
+    precision: str = Field(pattern="^(exact|approximate|unknown)$")
+
+
+class Destination(Schema):
+    label: str = Field(min_length=1, max_length=500)
+    coordinates: Coordinates | None = None
+    confirmed_by_user: bool = False
+
+    @field_validator("label")
+    @classmethod
+    def nonblank_label(cls, value: str) -> str:
+        if not value.strip():
+            raise ValueError("destination label cannot be blank")
+        return value.strip()
+
+
+class TripCreate(Schema):
     check_in: date
     check_out: date
-    guests: int = Field(gt=0)
-    budget_total: Decimal | None = Field(
-        default=None, ge=0, max_digits=12, decimal_places=2)
-    currency: str | None = Field(default=None, min_length=3, max_length=3)
-    required_amenities: list[str] = Field(default_factory=list)
-    minimum_separate_beds: int | None = Field(default=None, gt=0)
-    minimum_private_bedrooms: int | None = Field(default=None, gt=0)
-    requires_pet_friendly: bool
-
-    @field_validator("currency")
-    @classmethod
-    def normalize_currency(cls, value: str | None) -> str | None:
-        if value is None:
-            return None
-        normalized = value.strip().upper()
-        if len(normalized) != 3 or not normalized.isalpha():
-            raise ValueError(
-                "currency must be a three-letter code, such as USD or CAD")
-        return normalized
-
-    @field_validator("required_amenities")
-    @classmethod
-    def normalize_amenities(cls, values: list[str]) -> list[str]:
-        normalized: list[str] = []
-        seen: set[str] = set()
-        for value in values:
-            amenity = value.strip()
-            if not amenity:
-                raise ValueError("required amenity names cannot be blank")
-            key = amenity.casefold()
-            if key not in seen:
-                normalized.append(amenity)
-                seen.add(key)
-        return normalized
+    guests: Count
+    pets: NonNegativeCount = 0
+    total_budget: Money = Field(gt=0)
+    currency: Currency = "CAD"
+    min_bedrooms: NonNegativeCount = 0
+    min_beds: NonNegativeCount = 0
+    valued_amenities: list[Concept] = Field(default_factory=list, max_length=5000)
+    target_destination: Destination | None = None
+    target_driving_minutes: PositiveNumber | None = None
+    optional_preferences_text: str = Field(default="", max_length=4000)
 
     @model_validator(mode="after")
-    def validate_trip_requirements(self) -> "TripCreate":
+    def validate_requirements(self) -> "TripCreate":
         if self.check_out <= self.check_in:
             raise ValueError("check_out must be after check_in")
-        if self.budget_total is not None and self.currency is None:
-            raise ValueError(
-                "currency is required when budget_total is provided")
+        validate_money(self.total_budget, self.currency)
+        if len(set(self.valued_amenities)) != len(self.valued_amenities):
+            raise ValueError("valued amenities must be unique canonical concepts")
         return self

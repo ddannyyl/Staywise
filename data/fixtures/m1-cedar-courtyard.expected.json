@@ -1,0 +1,238 @@
+{
+  "fixture_format": "staywise-m1-labels-v1",
+  "fixture_type": "synthetic",
+  "dataset_version": "p03-v1",
+  "trip_file": "m1-trip.json",
+  "listing_id": "30000000-0000-4000-8000-000000000001",
+  "input": {
+    "input_id": "20000000-0000-4000-8000-000000000001",
+    "revision": 1,
+    "source": "fixture",
+    "delivery_path": "offline per-listing paste analogue",
+    "file": "m1-cedar-courtyard.txt",
+    "encoding": "UTF-8",
+    "line_endings": "LF",
+    "sha256": "83dc179d2f57dcafd26789f2ae324672ebbd2e9e4793255b74923d5805b4d0e7",
+    "saved_at": "2026-11-20T15:00:00Z",
+    "original_url": "https://www.airbnb.ca/rooms/11111111?check_in=2027-03-10&check_out=2027-03-14",
+    "canonical_url": "https://www.airbnb.ca/rooms/11111111"
+  },
+  "requested_quote_context": {
+    "check_in": "2027-03-10",
+    "check_out": "2027-03-14",
+    "guests": 4,
+    "pets": 1,
+    "currency": "CAD",
+    "note": "Authored trip context only, never sent to a provider. Request context is not evidence of returned quote coverage."
+  },
+  "extraction_draft": {
+    "draft_id": "40000000-0000-4000-8000-000000000001",
+    "input_id": "20000000-0000-4000-8000-000000000001",
+    "input_revision": 1,
+    "created_at": "2026-11-20T15:05:00Z",
+    "origin": "authored_offline_labels",
+    "provider": null,
+    "model": null,
+    "prompt_version": null,
+    "review_state": "required",
+    "facts": {
+      "title": {"value":"Cedar Courtyard House","state":"known","conditions":null,"input_id":"20000000-0000-4000-8000-000000000001","evidence_text":"Title: Cedar Courtyard House","source":"fixture","confirmed_by_user":false},
+      "max_humans": {"value":4,"state":"known","conditions":null,"input_id":"20000000-0000-4000-8000-000000000001","evidence_text":"Accommodates up to 4 human guests.","source":"fixture","confirmed_by_user":false},
+      "bedrooms": {"value":2,"state":"known","conditions":null,"input_id":"20000000-0000-4000-8000-000000000001","evidence_text":"2 bedrooms, 3 beds.","source":"fixture","confirmed_by_user":false},
+      "beds": {"value":3,"state":"known","conditions":null,"input_id":"20000000-0000-4000-8000-000000000001","evidence_text":"2 bedrooms, 3 beds.","source":"fixture","confirmed_by_user":false},
+      "sleeping_spaces": {"value":[{"location":"Bedroom 1","bed_type":"queen","count":1},{"location":"Bedroom 2","bed_type":"single","count":2}],"state":"known","conditions":null,"input_id":"20000000-0000-4000-8000-000000000001","evidence_text":"Sleeping: Bedroom 1 has one queen bed; Bedroom 2 has two single beds.","source":"fixture","confirmed_by_user":false},
+      "quote": {
+        "kind": {"value":"whole_stay","state":"known","conditions":null,"input_id":"20000000-0000-4000-8000-000000000001","evidence_text":"Whole-stay total: CAD 1010.00.","source":"fixture","confirmed_by_user":false},
+        "total": {"value":"1010.00","state":"known","conditions":null,"input_id":"20000000-0000-4000-8000-000000000001","evidence_text":"Whole-stay total: CAD 1010.00.","source":"fixture","confirmed_by_user":false},
+        "currency": {"value":"CAD","state":"known","conditions":null,"input_id":"20000000-0000-4000-8000-000000000001","evidence_text":"Displayed quote: check-in 2027-03-10; check-out 2027-03-14; 4 adults; 1 pet; currency CAD.","source":"fixture","confirmed_by_user":false},
+        "check_in": {"value":"2027-03-10","state":"known","conditions":null,"input_id":"20000000-0000-4000-8000-000000000001","evidence_text":"Displayed quote: check-in 2027-03-10; check-out 2027-03-14; 4 adults; 1 pet; currency CAD.","source":"fixture","confirmed_by_user":false},
+        "check_out": {"value":"2027-03-14","state":"known","conditions":null,"input_id":"20000000-0000-4000-8000-000000000001","evidence_text":"Displayed quote: check-in 2027-03-10; check-out 2027-03-14; 4 adults; 1 pet; currency CAD.","source":"fixture","confirmed_by_user":false},
+        "guests": {"value":4,"state":"known","conditions":null,"input_id":"20000000-0000-4000-8000-000000000001","evidence_text":"Displayed quote: check-in 2027-03-10; check-out 2027-03-14; 4 adults; 1 pet; currency CAD.","source":"fixture","confirmed_by_user":false},
+        "pets": {"value":1,"state":"known","conditions":null,"input_id":"20000000-0000-4000-8000-000000000001","evidence_text":"Displayed quote: check-in 2027-03-10; check-out 2027-03-14; 4 adults; 1 pet; currency CAD.","source":"fixture","confirmed_by_user":false},
+        "fee_completeness": {"value":"complete","state":"known","conditions":null,"input_id":"20000000-0000-4000-8000-000000000001","evidence_text":"This is the complete mandatory fee breakdown for the quoted stay; nothing further is payable for these guests and this pet.","source":"fixture","confirmed_by_user":false},
+        "fees": {"value":{"accommodation":"800.00","cleaning":"100.00","service":"40.00","taxes":"20.00","pet":"50.00"},"state":"known","conditions":null,"input_id":"20000000-0000-4000-8000-000000000001","evidence_text":"Included in that total: accommodation CAD 800.00; cleaning CAD 100.00; service fee CAD 40.00; taxes CAD 20.00; pet fee CAD 50.00.","source":"fixture","confirmed_by_user":false},
+        "pet_fee_applicability": {"value":"included","state":"known","conditions":null,"input_id":"20000000-0000-4000-8000-000000000001","evidence_text":"Pet fee: CAD 50.00 per pet per stay; the quoted total includes the fee for 1 pet.","source":"fixture","confirmed_by_user":false},
+        "nightly_rate": {"value":null,"state":"unknown","conditions":null,"input_id":null,"evidence_text":null,"source":null,"confirmed_by_user":false}
+      },
+      "pets": {
+        "policy": {"value":"allowed","state":"known","conditions":null,"input_id":"20000000-0000-4000-8000-000000000001","evidence_text":"Pets allowed, maximum 2 pets. No species, size or approval restrictions. No other pet restrictions apply.","source":"fixture","confirmed_by_user":false},
+        "max_count": {"value":2,"state":"known","conditions":null,"input_id":"20000000-0000-4000-8000-000000000001","evidence_text":"Pets allowed, maximum 2 pets. No species, size or approval restrictions. No other pet restrictions apply.","source":"fixture","confirmed_by_user":false},
+        "restrictions": {"value":[],"state":"known","conditions":null,"input_id":"20000000-0000-4000-8000-000000000001","evidence_text":"Pets allowed, maximum 2 pets. No species, size or approval restrictions. No other pet restrictions apply.","source":"fixture","confirmed_by_user":false},
+        "fee_amount": {"value":"50.00","state":"known","conditions":null,"input_id":"20000000-0000-4000-8000-000000000001","evidence_text":"Pet fee: CAD 50.00 per pet per stay; the quoted total includes the fee for 1 pet.","source":"fixture","confirmed_by_user":false},
+        "fee_currency": {"value":"CAD","state":"known","conditions":null,"input_id":"20000000-0000-4000-8000-000000000001","evidence_text":"Pet fee: CAD 50.00 per pet per stay; the quoted total includes the fee for 1 pet.","source":"fixture","confirmed_by_user":false},
+        "fee_basis": {"value":"per_pet_per_stay","state":"known","conditions":null,"input_id":"20000000-0000-4000-8000-000000000001","evidence_text":"Pet fee: CAD 50.00 per pet per stay; the quoted total includes the fee for 1 pet.","source":"fixture","confirmed_by_user":false}
+      },
+      "amenity_list_completeness": {"value":"complete","state":"known","conditions":null,"input_id":"20000000-0000-4000-8000-000000000001","evidence_text":"Complete advertised amenity list: Wireless internet; free driveway parking; washing machine; private sauna.","source":"fixture","confirmed_by_user":false},
+      "amenities": {
+        "wifi": {"value":true,"state":"present","conditions":null,"input_id":"20000000-0000-4000-8000-000000000001","evidence_text":"Complete advertised amenity list: Wireless internet; free driveway parking; washing machine; private sauna.","source":"fixture","confirmed_by_user":false},
+        "free_parking": {"value":true,"state":"present","conditions":null,"input_id":"20000000-0000-4000-8000-000000000001","evidence_text":"Complete advertised amenity list: Wireless internet; free driveway parking; washing machine; private sauna.","source":"fixture","confirmed_by_user":false},
+        "washer": {"value":true,"state":"present","conditions":null,"input_id":"20000000-0000-4000-8000-000000000001","evidence_text":"Complete advertised amenity list: Wireless internet; free driveway parking; washing machine; private sauna.","source":"fixture","confirmed_by_user":false},
+        "sauna": {"value":true,"state":"present","conditions":null,"input_id":"20000000-0000-4000-8000-000000000001","evidence_text":"Complete advertised amenity list: Wireless internet; free driveway parking; washing machine; private sauna.","source":"fixture","confirmed_by_user":false},
+        "hot_tub": {"value":false,"state":"absent","conditions":null,"input_id":"20000000-0000-4000-8000-000000000001","evidence_text":"No hot tub.","source":"fixture","confirmed_by_user":false},
+        "kitchen": {"value":null,"state":"unknown","conditions":null,"input_id":null,"evidence_text":null,"source":null,"confirmed_by_user":false},
+        "outdoor_shower": {"value":null,"state":"unknown","conditions":null,"input_id":null,"evidence_text":null,"source":null,"confirmed_by_user":false}
+      },
+      "cancellation": {
+        "summary": {"value":"Free cancellation before 2027-03-01; cutoff time, timezone and later penalties unknown.","state":"known","conditions":null,"input_id":"20000000-0000-4000-8000-000000000001","evidence_text":"Free cancellation before 2027-03-01. Cutoff time, timezone and later penalties are not stated.","source":"fixture","confirmed_by_user":false},
+        "free_before_date": {"value":"2027-03-01","state":"known","conditions":null,"input_id":"20000000-0000-4000-8000-000000000001","evidence_text":"Free cancellation before 2027-03-01.","source":"fixture","confirmed_by_user":false},
+        "cutoff_time": {"value":null,"state":"unknown","conditions":null,"input_id":null,"evidence_text":null,"source":null,"confirmed_by_user":false},
+        "timezone": {"value":null,"state":"unknown","conditions":null,"input_id":null,"evidence_text":null,"source":null,"confirmed_by_user":false},
+        "later_penalties": {"value":null,"state":"unknown","conditions":null,"input_id":null,"evidence_text":null,"source":null,"confirmed_by_user":false}
+      },
+      "location": {
+        "label": {"value":"Waterloo area","state":"known","conditions":null,"input_id":"20000000-0000-4000-8000-000000000001","evidence_text":"Area: Waterloo area only; no address or coordinates supplied.","source":"fixture","confirmed_by_user":false},
+        "precision": {"value":"approximate","state":"known","conditions":null,"input_id":"20000000-0000-4000-8000-000000000001","evidence_text":"Area: Waterloo area only; no address or coordinates supplied.","source":"fixture","confirmed_by_user":false},
+        "address": {"value":null,"state":"unknown","conditions":null,"input_id":null,"evidence_text":null,"source":null,"confirmed_by_user":false},
+        "coordinates": {"value":null,"state":"unknown","conditions":null,"input_id":null,"evidence_text":null,"source":null,"confirmed_by_user":false}
+      }
+    }
+  },
+  "reviewed_snapshot": {
+    "snapshot_id": "50000000-0000-4000-8000-000000000001",
+    "revision": 1,
+    "input_id": "20000000-0000-4000-8000-000000000001",
+    "input_revision": 1,
+    "based_on_draft_id": "40000000-0000-4000-8000-000000000001",
+    "reviewed_at": "2026-11-20T15:20:00Z",
+    "review_state": "complete",
+    "review_origin": "synthetic_user_review",
+    "facts": {
+      "title": {"value":"Cedar Courtyard House","state":"known","conditions":null,"input_id":"20000000-0000-4000-8000-000000000001","evidence_text":"Title: Cedar Courtyard House","source":"fixture","confirmed_by_user":true},
+      "max_humans": {"value":4,"state":"known","conditions":null,"input_id":"20000000-0000-4000-8000-000000000001","evidence_text":"Accommodates up to 4 human guests.","source":"fixture","confirmed_by_user":true},
+      "bedrooms": {"value":2,"state":"known","conditions":null,"input_id":"20000000-0000-4000-8000-000000000001","evidence_text":"2 bedrooms, 3 beds.","source":"fixture","confirmed_by_user":true},
+      "beds": {"value":3,"state":"known","conditions":null,"input_id":"20000000-0000-4000-8000-000000000001","evidence_text":"2 bedrooms, 3 beds.","source":"fixture","confirmed_by_user":true},
+      "sleeping_spaces": {"value":[{"location":"Bedroom 1","bed_type":"queen","count":1},{"location":"Bedroom 2","bed_type":"single","count":2}],"state":"known","conditions":null,"input_id":"20000000-0000-4000-8000-000000000001","evidence_text":"Sleeping: Bedroom 1 has one queen bed; Bedroom 2 has two single beds.","source":"fixture","confirmed_by_user":true},
+      "quote": {
+        "kind": {"value":"whole_stay","state":"known","conditions":null,"input_id":"20000000-0000-4000-8000-000000000001","evidence_text":"Whole-stay total: CAD 1010.00.","source":"fixture","confirmed_by_user":true},
+        "total": {"value":"1010.00","state":"known","conditions":null,"input_id":"20000000-0000-4000-8000-000000000001","evidence_text":"Whole-stay total: CAD 1010.00.","source":"fixture","confirmed_by_user":true},
+        "currency": {"value":"CAD","state":"known","conditions":null,"input_id":"20000000-0000-4000-8000-000000000001","evidence_text":"Displayed quote: check-in 2027-03-10; check-out 2027-03-14; 4 adults; 1 pet; currency CAD.","source":"fixture","confirmed_by_user":true},
+        "check_in": {"value":"2027-03-10","state":"known","conditions":null,"input_id":"20000000-0000-4000-8000-000000000001","evidence_text":"Displayed quote: check-in 2027-03-10; check-out 2027-03-14; 4 adults; 1 pet; currency CAD.","source":"fixture","confirmed_by_user":true},
+        "check_out": {"value":"2027-03-14","state":"known","conditions":null,"input_id":"20000000-0000-4000-8000-000000000001","evidence_text":"Displayed quote: check-in 2027-03-10; check-out 2027-03-14; 4 adults; 1 pet; currency CAD.","source":"fixture","confirmed_by_user":true},
+        "guests": {"value":4,"state":"known","conditions":null,"input_id":"20000000-0000-4000-8000-000000000001","evidence_text":"Displayed quote: check-in 2027-03-10; check-out 2027-03-14; 4 adults; 1 pet; currency CAD.","source":"fixture","confirmed_by_user":true},
+        "pets": {"value":1,"state":"known","conditions":null,"input_id":"20000000-0000-4000-8000-000000000001","evidence_text":"Displayed quote: check-in 2027-03-10; check-out 2027-03-14; 4 adults; 1 pet; currency CAD.","source":"fixture","confirmed_by_user":true},
+        "fee_completeness": {"value":"complete","state":"known","conditions":null,"input_id":"20000000-0000-4000-8000-000000000001","evidence_text":"This is the complete mandatory fee breakdown for the quoted stay; nothing further is payable for these guests and this pet.","source":"fixture","confirmed_by_user":true},
+        "fees": {"value":{"accommodation":"800.00","cleaning":"100.00","service":"40.00","taxes":"20.00","pet":"50.00"},"state":"known","conditions":null,"input_id":"20000000-0000-4000-8000-000000000001","evidence_text":"Included in that total: accommodation CAD 800.00; cleaning CAD 100.00; service fee CAD 40.00; taxes CAD 20.00; pet fee CAD 50.00.","source":"fixture","confirmed_by_user":true},
+        "pet_fee_applicability": {"value":"included","state":"known","conditions":null,"input_id":"20000000-0000-4000-8000-000000000001","evidence_text":"Pet fee: CAD 50.00 per pet per stay; the quoted total includes the fee for 1 pet.","source":"fixture","confirmed_by_user":true},
+        "nightly_rate": {"value":null,"state":"unknown","conditions":null,"input_id":null,"evidence_text":null,"source":null,"confirmed_by_user":false}
+      },
+      "pets": {
+        "policy": {"value":"allowed","state":"known","conditions":null,"input_id":"20000000-0000-4000-8000-000000000001","evidence_text":"Pets allowed, maximum 2 pets. No species, size or approval restrictions. No other pet restrictions apply.","source":"fixture","confirmed_by_user":true},
+        "max_count": {"value":2,"state":"known","conditions":null,"input_id":"20000000-0000-4000-8000-000000000001","evidence_text":"Pets allowed, maximum 2 pets. No species, size or approval restrictions. No other pet restrictions apply.","source":"fixture","confirmed_by_user":true},
+        "restrictions": {"value":[],"state":"known","conditions":null,"input_id":"20000000-0000-4000-8000-000000000001","evidence_text":"Pets allowed, maximum 2 pets. No species, size or approval restrictions. No other pet restrictions apply.","source":"fixture","confirmed_by_user":true},
+        "fee_amount": {"value":"50.00","state":"known","conditions":null,"input_id":"20000000-0000-4000-8000-000000000001","evidence_text":"Pet fee: CAD 50.00 per pet per stay; the quoted total includes the fee for 1 pet.","source":"fixture","confirmed_by_user":true},
+        "fee_currency": {"value":"CAD","state":"known","conditions":null,"input_id":"20000000-0000-4000-8000-000000000001","evidence_text":"Pet fee: CAD 50.00 per pet per stay; the quoted total includes the fee for 1 pet.","source":"fixture","confirmed_by_user":true},
+        "fee_basis": {"value":"per_pet_per_stay","state":"known","conditions":null,"input_id":"20000000-0000-4000-8000-000000000001","evidence_text":"Pet fee: CAD 50.00 per pet per stay; the quoted total includes the fee for 1 pet.","source":"fixture","confirmed_by_user":true}
+      },
+      "amenity_list_completeness": {"value":"complete","state":"known","conditions":null,"input_id":"20000000-0000-4000-8000-000000000001","evidence_text":"Complete advertised amenity list: Wireless internet; free driveway parking; washing machine; private sauna.","source":"fixture","confirmed_by_user":true},
+      "amenities": {
+        "wifi": {"value":true,"state":"present","conditions":null,"input_id":"20000000-0000-4000-8000-000000000001","evidence_text":"Complete advertised amenity list: Wireless internet; free driveway parking; washing machine; private sauna.","source":"fixture","confirmed_by_user":true},
+        "free_parking": {"value":true,"state":"present","conditions":null,"input_id":"20000000-0000-4000-8000-000000000001","evidence_text":"Complete advertised amenity list: Wireless internet; free driveway parking; washing machine; private sauna.","source":"fixture","confirmed_by_user":true},
+        "washer": {"value":true,"state":"present","conditions":null,"input_id":"20000000-0000-4000-8000-000000000001","evidence_text":"Complete advertised amenity list: Wireless internet; free driveway parking; washing machine; private sauna.","source":"fixture","confirmed_by_user":true},
+        "sauna": {"value":true,"state":"present","conditions":null,"input_id":"20000000-0000-4000-8000-000000000001","evidence_text":"Complete advertised amenity list: Wireless internet; free driveway parking; washing machine; private sauna.","source":"fixture","confirmed_by_user":true},
+        "hot_tub": {"value":false,"state":"absent","conditions":null,"input_id":"20000000-0000-4000-8000-000000000001","evidence_text":"No hot tub.","source":"fixture","confirmed_by_user":true},
+        "kitchen": {"value":null,"state":"unknown","conditions":null,"input_id":null,"evidence_text":null,"source":null,"confirmed_by_user":false},
+        "outdoor_shower": {"value":null,"state":"unknown","conditions":null,"input_id":null,"evidence_text":null,"source":null,"confirmed_by_user":false}
+      },
+      "cancellation": {
+        "summary": {"value":"Free cancellation before 2027-03-01; cutoff time, timezone and later penalties unknown.","state":"known","conditions":null,"input_id":"20000000-0000-4000-8000-000000000001","evidence_text":"Free cancellation before 2027-03-01. Cutoff time, timezone and later penalties are not stated.","source":"fixture","confirmed_by_user":true},
+        "free_before_date": {"value":"2027-03-01","state":"known","conditions":null,"input_id":"20000000-0000-4000-8000-000000000001","evidence_text":"Free cancellation before 2027-03-01.","source":"fixture","confirmed_by_user":true},
+        "cutoff_time": {"value":null,"state":"unknown","conditions":null,"input_id":null,"evidence_text":null,"source":null,"confirmed_by_user":false},
+        "timezone": {"value":null,"state":"unknown","conditions":null,"input_id":null,"evidence_text":null,"source":null,"confirmed_by_user":false},
+        "later_penalties": {"value":null,"state":"unknown","conditions":null,"input_id":null,"evidence_text":null,"source":null,"confirmed_by_user":false}
+      },
+      "location": {
+        "label": {"value":"Waterloo area","state":"known","conditions":null,"input_id":"20000000-0000-4000-8000-000000000001","evidence_text":"Area: Waterloo area only; no address or coordinates supplied.","source":"fixture","confirmed_by_user":true},
+        "precision": {"value":"approximate","state":"known","conditions":null,"input_id":"20000000-0000-4000-8000-000000000001","evidence_text":"Area: Waterloo area only; no address or coordinates supplied.","source":"fixture","confirmed_by_user":true},
+        "address": {"value":null,"state":"unknown","conditions":null,"input_id":null,"evidence_text":null,"source":null,"confirmed_by_user":false},
+        "coordinates": {"value":null,"state":"unknown","conditions":null,"input_id":null,"evidence_text":null,"source":null,"confirmed_by_user":false}
+      }
+    },
+    "user_edits": [],
+    "explicit_unknown_paths": ["quote.nightly_rate","amenities.kitchen","amenities.outdoor_shower","cancellation.cutoff_time","cancellation.timezone","cancellation.later_penalties","location.address","location.coordinates"]
+  },
+  "expected_comparison": {
+    "basis_snapshot_revision": 1,
+    "eligibility": "eligible",
+    "checks": {
+      "capacity": "pass",
+      "bedrooms": "pass",
+      "beds": "pass",
+      "pet_policy_and_count": "pass",
+      "quote": "pass",
+      "price_target_is_hard_requirement": false
+    },
+    "quoted_total": {
+      "amount": "1010.00",
+      "currency": "CAD"
+    },
+    "price_comparable": true,
+    "comparable_total": {
+      "amount": "1010.00",
+      "currency": "CAD"
+    },
+    "components": {
+      "amenities": {
+        "status": "known",
+        "value": 100,
+        "display": "100.00",
+        "matched": 3,
+        "unresolved": 0,
+        "selected_count": 3,
+        "selected_coverage": {
+          "wifi": "matched",
+          "free_parking": "matched",
+          "sauna": "matched"
+        }
+      },
+      "price": {
+        "status": "known",
+        "value": 49.00496691468319,
+        "display": "49.00",
+        "formula": "clamp(50 - 100 * ln(actual_total / total_budget), 0, 100)",
+        "actual_total": "1010.00",
+        "target": "1000.00"
+      },
+      "driving": {
+        "status": "unknown",
+        "value": null,
+        "minutes": null,
+        "km": null,
+        "precision": "unknown",
+        "reason": "not_configured"
+      }
+    },
+    "overall": null,
+    "recommendation": null,
+    "reasons": [],
+    "derived_amenity_labels": {
+      "kitchen": {
+        "state": "not_advertised",
+        "basis": "reviewed_snapshot.facts.amenity_list_completeness",
+        "physical_absence_established": false
+      },
+      "outdoor_shower": {
+        "state": "not_advertised",
+        "basis": "reviewed_snapshot.facts.amenity_list_completeness",
+        "physical_absence_established": false
+      }
+    },
+    "verification_questions": [],
+    "note": "CAD 1010 is CAD 10 above target and remains eligible. The included pet fee must not be added again."
+  },
+  "stage_expectations": {
+    "before_review": {
+      "eligibility": "needs_verification",
+      "price_comparable": false,
+      "price_score": null,
+      "amenity_score": null,
+      "overall": null,
+      "note": "The draft contains proposals, not reviewed passes. In particular the Maple bed failure is confirmed only after review."
+    },
+    "after_review": "Use expected_comparison; review complete leaves all unsupported facts unknown.",
+    "after_new_input": {
+      "old_review_state": "stale",
+      "requires_review": true,
+      "reuse_previous_confirmed_passes": false
+    }
+  }
+}
