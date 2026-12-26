@@ -2,6 +2,7 @@ from contextlib import asynccontextmanager
 from os import getenv
 from pathlib import Path
 
+from dotenv import dotenv_values
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
@@ -26,19 +27,20 @@ def create_app(
     database_path: str | Path | None = None, *, importer: ApifyImporter | None = None,
     extractor: GeminiExtractor | None = None, route_provider: HeiGITRoutingProvider | None = None,
 ) -> FastAPI:
+    local = dotenv_values(Path(__file__).resolve().parents[1] / ".env", interpolate=False) if database_path is None else {}
     if database_path is None:
         local_db = Path(__file__).resolve().parents[2] / "staywise.db"
         database_path = getenv("STAYWISE_DB_PATH") or local_db
     database = Database(database_path)
     if importer is None:
-        token = (getenv("APIFY_TOKEN") or "").strip()
+        token = (getenv("APIFY_TOKEN", local.get("APIFY_TOKEN")) or "").strip()
         transport = HTTPSApifyTransport(token) if token else None
-        importer = ApifyImporter(transport, free_import_enabled=getenv("APIFY_ENABLE_FREE_IMPORT") == "1")
+        importer = ApifyImporter(transport, free_import_enabled=getenv("APIFY_ENABLE_FREE_IMPORT", local.get("APIFY_ENABLE_FREE_IMPORT")) == "1")
     if extractor is None:
-        extractor = GeminiExtractor.from_environment()
+        extractor = GeminiExtractor.from_environment(local)
     if route_provider is None:
-        enabled = getenv("HEIGIT_ENABLE_ROUTING") == "1"
-        api_key = (getenv("HEIGIT_API_KEY") or "").strip()
+        enabled = getenv("HEIGIT_ENABLE_ROUTING", local.get("HEIGIT_ENABLE_ROUTING")) == "1"
+        api_key = (getenv("HEIGIT_API_KEY", local.get("HEIGIT_API_KEY")) or "").strip()
         transport = HTTPSHeiGITTransport(api_key) if enabled and api_key else None
         disabled_code = "provider_disabled" if not enabled else "provider_not_configured"
         route_provider = HeiGITRoutingProvider(transport, disabled_code=disabled_code)

@@ -225,8 +225,14 @@ class RouteService:
 
 
 def provider_error(code: str) -> ServiceError:
+    messages = {
+        "provider_disabled": "Driving is disabled. Enable routing in the backend settings and restart the server.",
+        "provider_not_configured": "The backend is missing its HeiGIT key. Add the key and restart the server.",
+        "provider_access_denied": "HeiGIT denied access. Check the routing key and account permissions.",
+        "provider_quota_exceeded": "The routing request limit was reached. Try again later.",
+    }
     return ServiceError(
-        503, code, "The travel estimate provider is unavailable.",
+        503, code, messages.get(code, "The travel estimate provider is unavailable."),
         recovery=("retry_later",),
     )
 
