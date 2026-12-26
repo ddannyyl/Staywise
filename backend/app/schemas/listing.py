@@ -180,7 +180,7 @@ class ListingSnapshot(ListingFacts):
 
 
 class RouteEstimate(Schema):
-    """Offline route input only. Approximate precision is not scoreable in M1."""
+    """Route estimate bound to reviewed coordinates; its precision is preserved for display."""
 
     state: Literal["not_requested", "available", "unavailable", "stale"] = "not_requested"
     minutes: NonNegativeNumber | None = None

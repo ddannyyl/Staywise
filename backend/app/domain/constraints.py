@@ -165,8 +165,8 @@ def compare_listing(
     route_ok = (
         trip.target_driving_minutes is not None
         and destination is not None and destination.confirmed_by_user
-        and destination.coordinates is not None and destination.coordinates.precision == "exact"
-        and usable(listing.coordinates) and listing.coordinates.value.precision == "exact"
+        and destination.coordinates is not None
+        and usable(listing.coordinates)
         and route is not None and route.state == "available"
         and route.origin == listing.coordinates.value and route.destination == destination.coordinates
     )

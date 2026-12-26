@@ -266,7 +266,7 @@ def test_unknown_amenity_hides_overall_keeps_other_components():
     {"state": "unavailable"}, {"state": "stale"},
     {"origin": changed(DESTINATION, latitude="1")},
     {"destination": changed(DESTINATION, longitude="1")},
-    {"origin": changed(route().origin, precision="approximate")},
+    {"origin": changed(route().origin, precision="unknown")},
 ])
 def test_stale_unavailable_mismatched_routes_stay_unknown(overrides):
     result = compare_listing(1, driving_trip(), listing(), route=route(**overrides))
@@ -287,12 +287,22 @@ def test_unconfigured_travel_never_becomes_zero_minutes(overrides):
         assert "ROUTE_UNAVAILABLE" not in codes(result)
 
 
-def test_approximate_coordinates_remain_visible_and_unscored():
-    origin = changed(route().origin, precision="approximate")
-    result = compare_listing(1, driving_trip(), listing(coordinates=known(origin)), route=route(origin=origin))
-    assert result.route.origin.precision == "approximate"
+@pytest.mark.parametrize("precision", ["approximate", "unknown"])
+def test_estimates_using_imprecise_coordinates_are_scored_and_precision_preserved(precision):
+    origin = changed(route().origin, precision=precision)
+    destination = changed(route().destination, precision=precision)
+    saved_route = route(origin=origin, destination=destination)
+    result = compare_listing(
+        1, driving_trip(target_destination={
+            "label": "user-confirmed", "coordinates": destination, "confirmed_by_user": True,
+        }),
+        listing(coordinates=known(origin)), route=saved_route,
+    )
+    assert result.route.origin.precision == precision
+    assert result.route.destination.precision == precision
     assert result.route.minutes == 60
-    assert result.components["driving"].value is None
+    assert result.components["driving"].value == 100
+    assert result.overall is not None
 
 
 def test_no_selected_amenities_splits_weights_evenly():

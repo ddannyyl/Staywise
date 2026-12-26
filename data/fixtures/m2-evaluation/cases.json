@@ -279,7 +279,7 @@
       }
     },
     {
-      "id": "m2-06-approximate-origin-keeps-score-unknown",
+      "id": "m2-06-approximate-origin-can-score",
       "source_text": "Synthetic listing: matching CAD 900 total, approximate listing coordinates, and a route estimate based on those coordinates.",
       "trip": {
         "total_budget": "1000.00",
@@ -318,14 +318,13 @@
             "weight": "0.5"
           },
           "driving": {
-            "status": "unknown",
+            "status": "known",
+            "value": "100.00",
             "weight": "0.5"
           }
         },
-        "overall": null,
-        "reason_codes_include": [
-          "ROUTE_UNAVAILABLE"
-        ]
+        "overall": "80.27",
+        "reason_codes_include": []
       }
     },
     {
@@ -516,15 +515,13 @@
             "weight": "0.5"
           },
           "driving": {
-            "status": "unknown",
+            "status": "known",
+            "value": "100.00",
             "weight": "0.5"
           }
         },
-        "overall": null,
-        "reason_codes_include": [
-          "QUOTE_COMPARABLE",
-          "ROUTE_UNAVAILABLE"
-        ]
+        "overall": "80.27",
+        "reason_codes_include": ["QUOTE_COMPARABLE"]
       }
     }
   ]

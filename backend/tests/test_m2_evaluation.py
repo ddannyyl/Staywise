@@ -26,8 +26,9 @@ def test_ten_synthetic_cases_match_labeled_decisions_and_scores():
     assert all(record["source_text_sha256"] for record in result["cases"]["records"])
     geocoder_case = next(record for record in result["cases"]["records"]
                          if record["id"] == "m2-10-geocoded-destination-precision-unknown")
-    assert geocoder_case["actual"]["components"]["driving"]["status"] == "unknown"
-    assert geocoder_case["actual"]["overall"] is None
+    assert geocoder_case["actual"]["components"]["driving"]["status"] == "known"
+    assert geocoder_case["actual"]["components"]["driving"]["value"] == "100.00"
+    assert geocoder_case["actual"]["overall"] == "80.27"
 
 
 def test_cli_outputs_machine_readable_json_and_supports_file_output(tmp_path):

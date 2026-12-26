@@ -3,7 +3,7 @@
   "suite_version": "m2-deterministic-2",
   "dataset_kind": "synthetic reviewed facts; deterministic engine only",
   "extraction_quality_measured": false,
-  "manifest_sha256": "b00abc49ab4785af4a2f601d519ea6d4ee8fa6490b3d7e8003f8ceab47f6a837",
+  "manifest_sha256": "f70960f4100bc37a41219a3ffd57410c0ab4fd3a85944ee4caf74639b67c38e1",
   "cases": {
     "count": 10,
     "passed": 10,
@@ -256,7 +256,7 @@
         "mismatches": []
       },
       {
-        "id": "m2-06-approximate-origin-keeps-score-unknown",
+        "id": "m2-06-approximate-origin-can-score",
         "source_text_sha256": "e4c79bb94dbab4b0f29d331199dcfd3a3b74cd2b5cc6c77ba5ad9ec56db48fb5",
         "expected": {
           "eligibility": "eligible",
@@ -267,14 +267,13 @@
               "weight": "0.5"
             },
             "driving": {
-              "status": "unknown",
+              "status": "known",
+              "value": "100.00",
               "weight": "0.5"
             }
           },
-          "overall": null,
-          "reason_codes_include": [
-            "ROUTE_UNAVAILABLE"
-          ]
+          "overall": "80.27",
+          "reason_codes_include": []
         },
         "actual": {
           "eligibility": "eligible",
@@ -285,18 +284,17 @@
               "value": "60.54"
             },
             "driving": {
-              "status": "unknown",
+              "status": "known",
               "weight": "0.5",
-              "value": null
+              "value": "100.00"
             }
           },
-          "overall": null,
+          "overall": "80.27",
           "reason_codes": [
             "BEDROOMS_SATISFIED",
             "BEDS_SATISFIED",
             "MAX_HUMANS_SATISFIED",
-            "QUOTE_COMPARABLE",
-            "ROUTE_UNAVAILABLE"
+            "QUOTE_COMPARABLE"
           ]
         },
         "repeatable": true,
@@ -458,14 +456,14 @@
               "weight": "0.5"
             },
             "driving": {
-              "status": "unknown",
+              "status": "known",
+              "value": "100.00",
               "weight": "0.5"
             }
           },
-          "overall": null,
+          "overall": "80.27",
           "reason_codes_include": [
-            "QUOTE_COMPARABLE",
-            "ROUTE_UNAVAILABLE"
+            "QUOTE_COMPARABLE"
           ]
         },
         "actual": {
@@ -477,18 +475,17 @@
               "value": "60.54"
             },
             "driving": {
-              "status": "unknown",
+              "status": "known",
               "weight": "0.5",
-              "value": null
+              "value": "100.00"
             }
           },
-          "overall": null,
+          "overall": "80.27",
           "reason_codes": [
             "BEDROOMS_SATISFIED",
             "BEDS_SATISFIED",
             "MAX_HUMANS_SATISFIED",
-            "QUOTE_COMPARABLE",
-            "ROUTE_UNAVAILABLE"
+            "QUOTE_COMPARABLE"
           ]
         },
         "repeatable": true,
@@ -506,16 +503,16 @@
       "total": 21
     },
     "known_component_values": {
-      "correct": 16,
-      "total": 16
+      "correct": 18,
+      "total": 18
     },
     "overall_visibility": {
       "correct": 10,
       "total": 10
     },
     "known_overall_scores": {
-      "correct": 6,
-      "total": 6
+      "correct": 8,
+      "total": 8
     },
     "reason_expectations": {
       "correct": 10,
